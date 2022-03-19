@@ -1,3 +1,5 @@
+# ~/.*
+
 Feel like /home!
 
 # Interest's links
