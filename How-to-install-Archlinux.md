@@ -92,6 +92,51 @@ It's important to focus on the disks relationed with a sd**X** pattern and ignor
 cfdisk /dev/sdX
 ```
 
-X is the letter of the disk you selected (In this case `sda`)
+X is the letter of the disk you selected (In my case `sda`)
 
 ![VirtualBox_Arch Linux 2_19_03_2022_20_17_19](https://user-images.githubusercontent.com/69778355/159143884-fe34df91-f8a2-4985-ba26-83f049a246e4.png)
+
+5.3 Select `dos` in the screen
+
+![VirtualBox_Arch Linux 2_19_03_2022_20_25_06](https://user-images.githubusercontent.com/69778355/159144113-1086f915-d6d2-4bd4-9b23-4df5933c0a78.png)
+
+5.4 The next screen shows the space available in the disk, just select the free space and then select `New` at the bottom to create a new partition
+
+![VirtualBox_Arch Linux 2_19_03_2022_22_56_33](https://user-images.githubusercontent.com/69778355/159147436-ac4679fd-5ad4-46e0-919a-feb98a954ced.png)
+
+5.5 Enter the space of the new partition (M for MiB, G for GiB, T for TiB and so on) and press Enter
+
+![VirtualBox_Arch Linux 2_19_03_2022_22_59_10](https://user-images.githubusercontent.com/69778355/159147495-1aa08508-0144-4ee2-85b9-bc4d13fa2e47.png)
+
+5.6 Once you entered the size, set the new partition as primary and press Enter
+
+![VirtualBox_Arch Linux 2_19_03_2022_23_01_31](https://user-images.githubusercontent.com/69778355/159147551-b6d5adcf-772b-4b44-8e48-459f3c5059dd.png)
+
+5.7 In this step, select the partition created and set it as Bootable
+
+![VirtualBox_Arch Linux 2_19_03_2022_23_08_39](https://user-images.githubusercontent.com/69778355/159147716-d6386937-ba72-4d80-a0e6-07501e12024e.png)
+
+5.8 Now, we need to create a swap partition, for this just select the free space, select New and press Enter
+
+![VirtualBox_Arch Linux 2_19_03_2022_23_03_25](https://user-images.githubusercontent.com/69778355/159147592-6dc7a60a-8f09-4265-98de-03180c7783db.png)
+
+5.9 Give the rest of the free space to this new partition and press Enter
+
+![VirtualBox_Arch Linux 2_19_03_2022_23_04_13](https://user-images.githubusercontent.com/69778355/159147601-9ca0c83f-189a-407e-ac7f-d8db91ada9c4.png)
+
+5.10 Set the partition as primary and select Type
+
+![VirtualBox_Arch Linux 2_19_03_2022_23_10_33](https://user-images.githubusercontent.com/69778355/159147757-5bd5270f-91ef-44a4-b3fd-ae5550f951e6.png)
+
+5.11 Move with the top and bottom arrows and select Linux swap / Solaris
+
+![VirtualBox_Arch Linux 2_19_03_2022_23_12_31](https://user-images.githubusercontent.com/69778355/159147807-0dac6820-6d0b-4207-8635-b6386efc9729.png)
+
+5.12 Once you do this, select Write and press Enter to permanently set these changes
+
+![VirtualBox_Arch Linux 2_19_03_2022_23_15_18](https://user-images.githubusercontent.com/69778355/159147855-bd0c59d8-5b82-4699-b863-44c1b0ae876c.png)
+
+5.13 Finally, select Quit and press Enter
+
+![VirtualBox_Arch Linux 2_19_03_2022_23_16_00](https://user-images.githubusercontent.com/69778355/159147872-f442da78-3e23-4995-96f1-7179ce2c4fd8.png)
+
