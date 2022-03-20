@@ -208,3 +208,25 @@ reflector --verbose --latest 15 --sort rate --save /etc/pacman.d/mirrorlist
 ``` sh
 pacstrap /mnt base linux linux-firmware
 ```
+
+## 10. Configuration
+
+### 10.1 fstab
+
+The fstab is used to define how partitions and various devices are mounted into the system
+
+10.1.1 To generate this file, type the command below
+
+``` sh
+genfstab -U /mnt >> /mnt/etc/fstab
+```
+
+### 10.2 chroot
+
+This script changes the root directory
+
+10.2.1 Run this
+
+``` sh
+arch-chroot /mnt
+```
