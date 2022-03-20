@@ -4,8 +4,11 @@
     * Balenaetcher
     * Rufus
     * UNetbootin0
+
 2. Access the BIOS pressing **F10**, **F2**, **F12**, **F1**, or **DEL**, depending on your system.
+
 3. Select the device where the Archlinux ISO is installed.
+
 4. Once you do this, the following screen will appear:
 
 ![VirtualBox_Arch Linux 2_19_03_2022_14_35_58](https://user-images.githubusercontent.com/69778355/159137762-7337e3bf-0d3e-41c9-82f6-38243b55fb42.png)
@@ -14,7 +17,9 @@
 
 # Archlinux installation
 
-## 1. Keyboard Configuration
+## 1. Keyboard configuration
+
+Keyboards by location can be extremely different and it can cause many confusions to a begginner
 
 1.1. The default keyboard configuration is US, so, we'll change it, type the command below to list all the keyboard configurations available
 
@@ -140,3 +145,66 @@ X is the letter of the disk you selected (In my case `sda`)
 
 ![VirtualBox_Arch Linux 2_19_03_2022_23_16_00](https://user-images.githubusercontent.com/69778355/159147872-f442da78-3e23-4995-96f1-7179ce2c4fd8.png)
 
+## 6. Format partitions
+
+6.1 Remember the first partition we created before (Step `5.7`), we selected as boot partition, so, this is our partition for root, and we need to give it an Ext 4 file system with the command shown below
+
+``` sh
+mkfs.ext4 /dev/root_partition
+```
+
+6.2 Next, format the swap partition created above (Step `5.11`)
+
+``` sh
+mkswap /dev/swap_partition
+```
+
+## 7. Mount the filesystem
+
+7.1 In Step `5.7` we created the root partition, and now we need to mount this with
+
+``` sh
+mount /dev/root_partition /mnt
+```
+
+7.2 Then, in Step `5.11` we made the swap partition, and also we need to mount this doing
+
+``` sh
+swapon /dev/swap_partition
+```
+
+## 8. Mirrors
+
+Mirrors are locations from where the Archlinux core files are downloaded, the velocity can depend from the mirror distance to your address.
+
+8.1 Synchronize the pacman (Package manager)
+
+``` sh
+pacman -Syy
+```
+
+8.2 Install `reflector`
+
+``` sh
+pacman -Sy reflector python --noconfirm
+```
+
+8.3 You can also create a backup of the mirror list
+
+``` sh
+cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bak
+```
+
+8.4 Now use reflector to update the mirror list (Getting the better of course)
+
+``` sh
+reflector --verbose --latest 15 --sort rate --save /etc/pacman.d/mirrorlist
+```
+
+## 9. Install Archlinux packages
+
+9.1 With pacman, install the following packages
+
+``` sh
+pacstrap /mnt base linux linux-firmware
+```
