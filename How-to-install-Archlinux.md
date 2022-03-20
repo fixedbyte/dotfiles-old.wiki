@@ -198,7 +198,7 @@ cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bak
 8.4. Now use reflector to update the mirror list (Getting the better of course)
 
 ``` sh
-reflector --verbose --latest 15 --sort rate --save /etc/pacman.d/mirrorlist
+reflector --verbose --latest 5 --sort rate --save /etc/pacman.d/mirrorlist
 ```
 
 ## 9. Install Archlinux packages
@@ -211,7 +211,7 @@ pacstrap /mnt base linux linux-firmware
 
 ## 10. Configuration
 
-### 10.1 fstab
+### 10.1. fstab
 
 The fstab is used to define how partitions and various devices are mounted into the system
 
@@ -221,7 +221,7 @@ The fstab is used to define how partitions and various devices are mounted into 
 genfstab -U /mnt >> /mnt/etc/fstab
 ```
 
-### 10.2 chroot
+### 10.2. chroot
 
 This script changes the root directory
 
@@ -231,7 +231,7 @@ This script changes the root directory
 arch-chroot /mnt
 ```
 
-### 10.3 locale
+### 10.3. locale
 
 This configuration sets the format of currency, date and other system features
 
@@ -243,17 +243,17 @@ pacman -S vim
 
 If you use nano, then replace `vim` to `nano`
 
-10.3.1. Next, locate in the `locale.gen` file your preferred locale
+10.3.2. Next, locate in the `locale.gen` file your preferred locale
 
 ``` sh
 vim /etc/locale.gen
 ```
 
-10.3.2. Locate the place you want and uncomment it, in my case, it's `es_PE`, after you'll save
+10.3.3. Locate the place you want and uncomment it, in my case, it's `es_PE`, after you'll save
 
 ![VirtualBox_Arch Linux 2_20_03_2022_15_49_39](https://user-images.githubusercontent.com/69778355/159185429-91682a23-0fc0-46c5-bd38-b07c866445da.png)
 
-10.3.3. Generate the locale configuration file with
+10.3.4. Generate the locale configuration file with
 
 ``` sh
 locale-gen
@@ -262,7 +262,7 @@ echo [your-locale-name] > /etc/locale.conf
 
 ![VirtualBox_Arch Linux 2_20_03_2022_15_54_22](https://user-images.githubusercontent.com/69778355/159185543-013b5406-c428-4636-b3b7-5d76aad55be0.png)
 
-### 10.4 hostname
+### 10.4. hostname
 
 10.4.1. Generate the hostname file with
 
@@ -284,16 +284,81 @@ touch /etc/hosts
 127.0.1.1	[your_hostname]
 ```
 
-10.4.4. And finally, enable the DHCP protocol
+10.4.4. Download the `dhcpcd` package
 
 ``` sh
-systemctl enable dhcpcd
+pacman -S dhcpcd
 ```
 
-### 10.5 root password
+10.4.5. And finally, enable the DHCP protocol
+
+``` sh
+systemctl enable dhcpcd.service
+```
+
+### 10.5. root password
 
 10.5.1. Set up the root password with
 
 ``` sh
 passwd
+```
+You'll have to type and retype password
+
+## 11. Install GRUB
+
+Remember the way to know if your system is running on UEFI shown in Step 2.1
+
+### 11.1. For Non-UEFI systems
+
+11.1.1. Install GRUB and OS prober packages
+
+``` sh
+pacman -S grub os-prober
+```
+
+11.1.2. Install GRUB bootloader
+
+``` sh
+grub-install /dev/drive_to_install_GRUB
+```
+
+11.1.3. Create a GRUB configuration file
+
+``` sh
+grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+### 11.2. For UEFI systems
+
+11.2.1. Install GRUB and efibootmgr packages
+
+``` sh
+pacman -S grub efibootmgr
+```
+
+11.2.2. Create a directory for the EFI partition
+
+``` sh
+mkdir /boot/efi
+```
+
+11.2.3. Mount the bootable partition to the efi directory
+
+``` sh
+mount /dev/sdX1 /boot/efi
+```
+
+Where X is the drive letter of the disk the partition belongs to.
+
+11.2.4. Install GRUB
+
+``` sh
+grub-install --target=x86_64-efi --bootloader-id=GRUB --efi-directory=/boot/efi
+```
+
+11.2.5. Create the GRUB configuration file
+
+``` sh
+grub-mkconfig -o /boot/grub/grub.cfg
 ```
