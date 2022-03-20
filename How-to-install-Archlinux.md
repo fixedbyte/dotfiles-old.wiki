@@ -362,3 +362,19 @@ grub-install --target=x86_64-efi --bootloader-id=GRUB --efi-directory=/boot/efi
 ``` sh
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
+
+# After installation
+
+1. Create a new user
+
+``` sh
+useradd -m [username] -p [password]
+```
+
+2. Reboot your system
+
+``` sh
+reboot
+```
+
+3. Log in with your user recently created
