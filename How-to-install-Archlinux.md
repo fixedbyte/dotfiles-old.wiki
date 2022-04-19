@@ -257,10 +257,10 @@ vim /etc/locale.gen
 
 ``` sh
 locale-gen
-echo [your-locale-name] > /etc/locale.conf
+echo LANG=[your-locale-name] > /etc/locale.conf
 ```
 
-![VirtualBox_Arch Linux 2_20_03_2022_15_54_22](https://user-images.githubusercontent.com/69778355/159185543-013b5406-c428-4636-b3b7-5d76aad55be0.png)
+![VirtualBox_Arch Linux 2_19_04_2022_13_32_31](https://user-images.githubusercontent.com/69778355/164071938-8716b953-a1c9-4340-90c8-5336730f45be.png)
 
 ### 10.4. hostname
 
