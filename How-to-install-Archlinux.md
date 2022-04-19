@@ -368,7 +368,8 @@ grub-mkconfig -o /boot/grub/grub.cfg
 1. Create a new user
 
 ``` sh
-useradd -m [username] -p [password]
+useradd -m [username]
+passwd [username]
 ```
 
 2. Reboot your system
